@@ -1,0 +1,35 @@
+{
+  "allowed_email_domains": ["company.com"],
+  "fail_closed": true,
+  "approval_ttl_seconds": 300,
+  "tools": [
+    {
+      "name": "send_email",
+      "risk": "HIGH_RISK_EXTERNAL",
+      "required_args": ["to", "subject", "body"],
+      "allowed_args": ["to", "subject", "body"],
+      "block_untrusted_taint": true,
+      "max_calls_per_session": 5
+    },
+    {
+      "name": "issue_refund",
+      "risk": "CRITICAL_FINANCIAL",
+      "required_args": ["order_id", "amount_usd", "reason"],
+      "allowed_args": ["order_id", "amount_usd", "reason"],
+      "block_untrusted_taint": true,
+      "approval_threshold_field": "amount_usd",
+      "approval_threshold_value": 100.0,
+      "require_grounded_id_field": "order_id",
+      "max_calls_per_session": 20
+    },
+    {
+      "name": "read_order",
+      "risk": "READ_ONLY",
+      "required_args": ["order_id"],
+      "allowed_args": ["order_id"],
+      "block_untrusted_taint": false,
+      "require_grounded_id_field": "order_id",
+      "max_calls_per_session": 100
+    }
+  ]
+}

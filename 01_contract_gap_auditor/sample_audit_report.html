@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>監査レポート - sample_contract_v2.txt</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:24px; line-height:1.55; }
+  .wrap { max-width: 1040px; margin: 0 auto; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:28px; box-shadow:0 1px 3px rgba(0,0,0,0.05); }
+  .head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:20px; }
+  .score { text-align:right; }
+  .rank { display:inline-block; font-size:28px; font-weight:800; color:#fff; background:#b91c1c; padding:4px 16px; border-radius:8px; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+  th, td { border-bottom:1px solid #e2e8f0; padding:10px; vertical-align:top; text-align:left; }
+  th { background:#f1f5f9; font-weight:600; }
+  .badge { color:#fff; font-size:11px; font-weight:700; padding:3px 7px; border-radius:4px; white-space:nowrap; }
+  .sub { color:#475569; margin-top:4px; }
+  .excerpt { margin-top:4px; font-family:monospace; font-size:12px; background:#f8fafc; padding:4px 6px; border-radius:4px; color:#334155; }
+  pre { background:#0f172a; color:#f8fafc; padding:16px; border-radius:8px; overflow:auto; white-space:pre-wrap; font-size:13px; }
+  .meta { font-size:12px; color:#64748b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1 style="margin:0 0 6px 0;font-size:22px;">契約書・見積書 ギャップ監査レポート</h1>
+      <div class="meta">対象: sample_contract_v2.txt / 処理時間: 0.624 ms / SHA-256: f7383cff97b0a0ce...</div>
+    </div>
+    <div class="score">
+      <div class="rank">ランク D</div>
+      <div class="meta" style="margin-top:4px;">リスクスコア: 100 / 100（検出 17 件）</div>
+    </div>
+  </div>
+  <section>
+    <h2>検出された漏れ・矛盾・地雷条項</h2>
+    <table>
+      <thead><tr><th>重要度</th><th>位置</th><th>指摘内容 / 根拠抜粋</th><th>修正提案</th></tr></thead>
+      <tbody><tr><td><span class='badge' style='background:#b91c1c'>CRITICAL</span></td><td>L10</td><td><strong>合計金額の計算不一致</strong><div class='sub'>小計(1,000,000円, L8) + 消費税(80,000円, L9) = 1,080,000円 に対し、合計が 1,150,000円 (L10) になっています（差額 +70,000円）。</div><div class='excerpt'>合計: 1,150,000円（税込）</div></td><td>小計・消費税・合計の計算根拠を確認し、全箇所の数値を統一してください。</td></tr><tr><td><span class='badge' style='background:#b91c1c'>CRITICAL</span></td><td>L14</td><td><strong>賠償責任の上限がない・または間接損害まで含む条項</strong><div class='sub'>第14行にリスクの高い表現を検出しました。</div><div class='excerpt'>乙が本契約に違反した場合、一切の損害（間接損害を含む）を賠償する責任を負う。</div></td><td>直接かつ通常の損害に限定し、受託金額・直近12か月報酬等を上限に設定する修正を交渉してください。</td></tr><tr><td><span class='badge' style='background:#c2410c'>HIGH</span></td><td>文書全体</td><td><strong>必須条項の欠落: 損害賠償の上限</strong><div class='sub'>文書全体に「損害賠償の上限」に関する明確な規定が見当たりません。</div><div class='excerpt'>（該当記載なし）</div></td><td>損害賠償責任の上限（例：直近12か月の支払総額まで）を明記してください。</td></tr><tr><td><span class='badge' style='background:#c2410c'>HIGH</span></td><td>L4</td><td><strong>納期の記載が複数箇所で不一致</strong><div class='sub'>異なる納期が記載されています: 2026年5月31日(L3), 2026年6月30日(L4)</div><div class='excerpt'>納入完了日は2026年6月30日を目安とする。</div></td><td>最終合意の納期1つに統一し、マイルストーン日付と混同されないよう明記してください。</td></tr><tr><td><span class='badge' style='background:#c2410c'>HIGH</span></td><td>L16</td><td><strong>知的財産権の無償・包括的譲渡リスク</strong><div class='sub'>第16行にリスクの高い表現を検出しました。</div><div class='excerpt'>本業務で生じたすべての知的財産権は甲に帰属し、著作者人格権を行使しない。</div></td><td>対価支払完了後の移転とし、既存の汎用ライブラリ・ノウハウ（乙の背景IP）は除外してください。</td></tr><tr><td><span class='badge' style='background:#c2410c'>HIGH</span></td><td>L18</td><td><strong>相手方の一方的な変更・減額・解除権限</strong><div class='sub'>第18行にリスクの高い表現を検出しました。</div><div class='excerpt'>甲はいつでも本契約の条件を一方的に変更でき、本契約は自動的に更新される。</div></td><td>仕様・金額・期間の重要変更は双方の書面合意を必須とするよう修正してください。</td></tr><tr><td><span class='badge' style='background:#c2410c'>HIGH</span></td><td>L9</td><td><strong>消費税額(10%)の計算不一致</strong><div class='sub'>小計 1,000,000円 の10%は 100,000円 ですが、記載税額は 80,000円 (L9) です。</div><div class='excerpt'>消費税: 80,000円</div></td><td>軽減税率等の対象でない限り、10%税額へ修正または内訳を明記してください。</td></tr><tr><td><span class='badge' style='background:#c2410c'>HIGH</span></td><td>文書全体</td><td><strong>必須条項の欠落: 解除・中途解約条件</strong><div class='sub'>文書全体に「解除・中途解約条件」に関する明確な規定が見当たりません。</div><div class='excerpt'>（該当記載なし）</div></td><td>催告解除・即時解除事由および中途解約時の精算ルールを明記してください。</td></tr><tr><td><span class='badge' style='background:#a16207'>MEDIUM</span></td><td>文書全体</td><td><strong>必須条項の欠落: 検収条件・みなし検収</strong><div class='sub'>文書全体に「検収条件・みなし検収」に関する明確な規定が見当たりません。</div><div class='excerpt'>（該当記載なし）</div></td><td>納入後の検収期間（例：10営業日）と、連絡がない場合のみなし検収規定を追加してください。</td></tr><tr><td><span class='badge' style='background:#a16207'>MEDIUM</span></td><td>L18</td><td><strong>自動更新・中途解約制限のリスク</strong><div class='sub'>第18行にリスクの高い表現を検出しました。</div><div class='excerpt'>甲はいつでも本契約の条件を一方的に変更でき、本契約は自動的に更新される。</div></td><td>更新通知期限を短縮（例：30日前）し、違約金または合理的予告期間で解約可能にしてください。</td></tr><tr><td><span class='badge' style='background:#a16207'>MEDIUM</span></td><td>L12</td><td><strong>支払サイトが長い（90日）</strong><div class='sub'>第12行の支払条件が 90日 となっており、資金繰り・下請法観点での確認が必要です。</div><div class='excerpt'>支払期日は請求書発行後90日以内とする。</div></td><td>支払期日を月末締め翌月末（30〜45日程度）または最大60日以内に短縮するよう交渉してください。</td></tr><tr><td><span class='badge' style='background:#a16207'>MEDIUM</span></td><td>文書全体</td><td><strong>必須条項の欠落: 契約不適合責任（瑕疵）</strong><div class='sub'>文書全体に「契約不適合責任（瑕疵）」に関する明確な規定が見当たりません。</div><div class='excerpt'>（該当記載なし）</div></td><td>納品後の不具合修補期間（例：納品後3か月）と範囲を明記してください。</td></tr><tr><td><span class='badge' style='background:#a16207'>MEDIUM</span></td><td>文書全体</td><td><strong>必須条項の欠落: 反社会的勢力の排除</strong><div class='sub'>文書全体に「反社会的勢力の排除」に関する明確な規定が見当たりません。</div><div class='excerpt'>（該当記載なし）</div></td><td>反社会的勢力の排除条項（表明保証・解除権）を追加してください。</td></tr><tr><td><span class='badge' style='background:#a16207'>MEDIUM</span></td><td>文書全体</td><td><strong>必須条項の欠落: 個人情報・データ保護</strong><div class='sub'>文書全体に「個人情報・データ保護」に関する明確な規定が見当たりません。</div><div class='excerpt'>（該当記載なし）</div></td><td>個人情報の取り扱い・目的外利用禁止・漏えい時通知を記載してください。</td></tr><tr><td><span class='badge' style='background:#a16207'>MEDIUM</span></td><td>文書全体</td><td><strong>「税込」と「税抜」の表記混在</strong><div class='sub'>同一文書内に税込表現と税抜表現の両方が存在します。</div><div class='excerpt'>税込 / 税抜 が混在</div></td><td>すべての金額表示を「税抜（別途消費税）」または「税込」に統一してください。</td></tr><tr><td><span class='badge' style='background:#1d4ed8'>LOW</span></td><td>文書全体</td><td><strong>必須条項の欠落: 再委託の可否</strong><div class='sub'>文書全体に「再委託の可否」に関する明確な規定が見当たりません。</div><div class='excerpt'>（該当記載なし）</div></td><td>再委託の事前承諾の要否と責任範囲を記載してください。</td></tr><tr><td><span class='badge' style='background:#1d4ed8'>LOW</span></td><td>文書全体</td><td><strong>必須条項の欠落: 不可抗力・免責</strong><div class='sub'>文書全体に「不可抗力・免責」に関する明確な規定が見当たりません。</div><div class='excerpt'>（該当記載なし）</div></td><td>災害・障害等の不可抗力時の履行遅延免責を記載してください。</td></tr></tbody>
+    </table>
+  </section>
+  <section><h2>旧版 → 新版 差分リスク検出</h2><ul><li><strong>[CRITICAL] 合計金額の計算不一致</strong> — 小計(1,000,000円, L8) + 消費税(80,000円, L9) = 1,080,000円 に対し、合計が 1,150,000円 (L10) になっています（差額 +70,000円）。</li><li><strong>[CRITICAL] 賠償責任の上限がない・または間接損害まで含む条項</strong> — 第14行にリスクの高い表現を検出しました。</li><li><strong>[HIGH] 納期の記載が複数箇所で不一致</strong> — 異なる納期が記載されています: 2026年5月31日(L3), 2026年6月30日(L4)</li><li><strong>[HIGH] 知的財産権の無償・包括的譲渡リスク</strong> — 第16行にリスクの高い表現を検出しました。</li><li><strong>[HIGH] 相手方の一方的な変更・減額・解除権限</strong> — 第18行にリスクの高い表現を検出しました。</li><li><strong>[HIGH] 消費税額(10%)の計算不一致</strong> — 小計 1,000,000円 の10%は 100,000円 ですが、記載税額は 80,000円 (L9) です。</li><li><strong>[MEDIUM] 自動更新・中途解約制限のリスク</strong> — 第18行にリスクの高い表現を検出しました。</li><li><strong>[MEDIUM] 支払サイトが長い（90日）</strong> — 第12行の支払条件が 90日 となっており、資金繰り・下請法観点での確認が必要です。</li><li><strong>[HIGH] 金額項目に変更あり</strong> — 旧版の数値 [1000000, 1000000, 100000, 1100000] -&gt; 新版の数値 [1200000, 1000000, 80000, 1150000]</li><li><strong>[INFO] テキスト差分 23 行</strong> — -業務委託基本契約書（案 v1） / +業務委託基本契約書（先方修正版 v2） / -乙は甲に対し、Webシステム開発業務を提供する。納期は2026年6月30日とする。 / +乙は甲に対し、Webシステム開発業務を提供する。納期は2026年5月31日とする。 / +納入完了日は2026年6月30日を目安とする。 / -本件の委託料は 1,000,000円（税抜）とする。</li></ul></section>
+  <section style="margin-top:24px;">
+    <h2>そのまま送れる確認・修正依頼ドラフト</h2>
+    <pre>件名: sample_contract_v2.txt のご確認・修正のお願い（監査ランク D / リスクスコア 100）
+
+お世話になっております。ご共有いただいた「sample_contract_v2.txt」を確認いたしました。
+締結前に以下の重要項目についてすり合わせ・修正をお願いできますでしょうか。
+
+1. 【合計金額の計算不一致】（該当: 第10行）
+   ・状況: 小計(1,000,000円, L8) + 消費税(80,000円, L9) = 1,080,000円 に対し、合計が 1,150,000円 (L10) になっています（差額 +70,000円）。
+   ・ご提案: 小計・消費税・合計の計算根拠を確認し、全箇所の数値を統一してください。
+2. 【賠償責任の上限がない・または間接損害まで含む条項】（該当: 第14行）
+   ・状況: 第14行にリスクの高い表現を検出しました。
+   ・ご提案: 直接かつ通常の損害に限定し、受託金額・直近12か月報酬等を上限に設定する修正を交渉してください。
+3. 【必須条項の欠落: 損害賠償の上限】
+   ・状況: 文書全体に「損害賠償の上限」に関する明確な規定が見当たりません。
+   ・ご提案: 損害賠償責任の上限（例：直近12か月の支払総額まで）を明記してください。
+4. 【納期の記載が複数箇所で不一致】（該当: 第4行）
+   ・状況: 異なる納期が記載されています: 2026年5月31日(L3), 2026年6月30日(L4)
+   ・ご提案: 最終合意の納期1つに統一し、マイルストーン日付と混同されないよう明記してください。
+5. 【知的財産権の無償・包括的譲渡リスク】（該当: 第16行）
+   ・状況: 第16行にリスクの高い表現を検出しました。
+   ・ご提案: 対価支払完了後の移転とし、既存の汎用ライブラリ・ノウハウ（乙の背景IP）は除外してください。
+6. 【相手方の一方的な変更・減額・解除権限】（該当: 第18行）
+   ・状況: 第18行にリスクの高い表現を検出しました。
+   ・ご提案: 仕様・金額・期間の重要変更は双方の書面合意を必須とするよう修正してください。
+
+お手数ですが、ご確認のほどよろしくお願いいたします。</pre>
+  </section>
+</div>
+</body>
+</html>
