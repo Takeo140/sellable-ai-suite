@@ -19,4 +19,4 @@ jobs:
           python-version: '3.12'
       - run: python3 01_contract_gap_auditor/contract_gap_auditor.py
       - run: python3 04_incident_checklist_ai/incident_checklist_ai.py
-      - run: python3 03_refund_and_llm_guard/llm_control_plane_server.py --self-test
+      - run: python3 03_refund_and_llm_guard/llm_control_plane_server.py --policy 03_refund_and_llm_guard/policy.json --self-test
